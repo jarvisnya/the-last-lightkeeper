@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d222b">
+  <title>The Last Lightkeeper — a Windward Island story</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%230d222b'/%3E%3Cpath d='M40 9L46 33 69 40 46 47 40 71 33 47 10 40 33 33Z' fill='%23eecb87'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game-shell" aria-label="The Last Lightkeeper, an original point and click adventure">
+    <canvas id="scene" width="1280" height="720" aria-label="An illustrated lighthouse overlooking a stormy sea"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-star">✦</span><span>THE LAST LIGHTKEEPER<small>A WINDWARD ISLAND STORY</small></span></div>
+      <nav class="tools" aria-label="Game controls">
+        <button id="journal-button" aria-keyshortcuts="J"><span>▤</span> JOURNAL <kbd>J</kbd></button>
+        <button id="hint-button" aria-label="Get a hint">? <span>HINT</span></button>
+        <button id="sound-button" aria-label="Enable ambient sound" aria-pressed="false">♪ <span>SOUND OFF</span></button>
+        <button id="settings-button" aria-label="Open settings">⚙</button>
+      </nav>
+    </header>
+    <section class="scene-copy">
+      <p class="eyebrow"><i></i> WINDWARD ISLAND <span>·</span> THE BLUE HOUR</p>
+      <h1 id="scene-title">The lantern room</h1>
+      <p id="scene-subtitle">One last night. One light left to keep.</p>
+    </section>
+    <aside class="objective"><span class="objective-diamond">◇</span><div><small>TONIGHT'S PROMISE</small><span id="objective-text">Bring the light back to life.</span></div><div id="progress" aria-label="Repair progress">○ ○ ○</div></aside>
+    <nav id="hotspots" aria-label="Objects in the scene"></nav>
+    <div id="verb" class="verb" aria-hidden="true">Walk here</div>
+    <div class="scene-footer"><span id="room-number">01 / 03</span><span id="room-caption">THE LANTERN ROOM</span><span id="saved-message">YOUR STORY SAVES AS YOU GO</span></div>
+    <section class="dialogue" aria-live="polite" aria-atomic="true">
+      <div id="portrait" class="portrait" aria-hidden="true"></div>
+      <div class="dialogue-content"><div class="speaker"><span id="speaker">MARA</span><small id="speaker-role">THE KEEPER'S DAUGHTER</small></div><div id="dialogue-line">Dad left me two things: a key and a map of stars. Neither came with instructions.</div></div>
+      <button id="talk-next" class="talk-next" aria-label="Continue conversation">MORE <span>→</span></button>
+    </section>
+    <section class="inventory" aria-label="Inventory">
+      <div class="pockets-label"><span>IN YOUR</span><b>pockets</b></div>
+      <div id="inventory-items"></div>
+      <div class="inventory-guide" id="inventory-guide">Select an object.<br>Then click where it belongs.</div>
+    </section>
+    <footer class="bottom-bar"><span>POINT. CLICK. FOLLOW YOUR CURIOSITY.</span><span id="selection-label">CLICK TO LOOK <i>·</i> SELECT AN ITEM TO USE <i>·</i> ESC TO CANCEL</span></footer>
+    <div id="toast" role="status"></div>
+    <div id="modal-shade" hidden></div>
+    <section id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden tabindex="-1"></section>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

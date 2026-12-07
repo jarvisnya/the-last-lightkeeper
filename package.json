@@ -1,0 +1,16 @@
+{
+  "name": "the-last-lightkeeper",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An original illustrated point and click adventure on Windward Island.",
+  "scripts": {
+    "start": "node serve.ts --port 8085",
+    "build": "node main.ts",
+    "test": "node --test tests/story.test.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "engines": {"node": ">=22.18.0"},
+  "devDependencies": {"playwright": "1.58.2"},
+  "license": "MIT"
+}
