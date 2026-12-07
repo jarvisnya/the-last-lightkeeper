@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-const {chromium}=await import(process.env.PLAYWRIGHT_MODULE?pathToFileURL(process.env.PLAYWRIGHT_MODULE).href:'playwright');
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright';
 const root=fileURLToPath(new URL('..',import.meta.url));
 const base=process.env.GAME_URL||'http://127.0.0.1:8085';
 const browserPath=process.env.BROWSER_EXE||'C:/Program Files/Google/Chrome/Application/chrome.exe';
